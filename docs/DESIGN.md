@@ -1,11 +1,10 @@
-# RicoFast Design System
+# Boka Design System
 
-
-This document describes the current visual system implemented in the RicoFast project.
+This document describes the current visual system implemented in the Boka marketing site.
 
 ## Design Direction
 
-RicoFast uses a calm SaaS/product-site aesthetic:
+The site uses a calm SaaS/product-site aesthetic:
 
 - Warm light canvas.
 - Blue primary accent.
@@ -123,17 +122,15 @@ data-aos-once="true"
 | HeroSection | `src/components/home/HeroSection.astro` | Home hero |
 | Pricing | `src/components/sections/Pricing.astro` | Pricing cards and billing toggle |
 | FAQ | `src/components/sections/FAQ.astro` | Accordion FAQ section |
-| BlogSection | `src/components/sections/BlogSection.astro` | Blog previews and lists |
 | Button | `src/components/ui/Button.astro` | CTA and link buttons |
 | Badge | `src/components/ui/Badge.astro` | Small labels |
 | AccordionItem | `src/components/ui/AccordionItem.astro` | FAQ item |
 | PricingToggle | `src/components/ui/PricingToggle.astro` | Monthly/yearly toggle |
 | BrowserFrame | `src/components/ui/BrowserFrame.astro` | Browser-style product frame |
+| PhoneFrame | `src/components/ui/PhoneFrame.astro` | Phone-style product frame |
 | Logo | `src/components/ui/Logo.astro` | Brand mark |
 | PageHeader | `src/components/elements/PageHeader.astro` | Page-level header |
 | SectionHeader | `src/components/elements/SectionHeader.astro` | Section title and description |
-| BlogCard | `src/components/cards/BlogCard.astro` | Blog listing card |
-| TechStackCard | `src/components/cards/TechStackCard.astro` | Technology grid |
 
 ## UI Rules
 
@@ -157,38 +154,21 @@ Use:
 - responsive grids
 - dashed separators when separating major areas
 
-### Article Pages
+### Long-Form Content
 
-Use:
+`src/styles/article.css` and `src/styles/article-enhancements.css` are loaded by `Layout.astro` for long-form content.
 
-- `PostLayout.astro`
-- `src/styles/article.css`
-- `src/styles/article-enhancements.css`
-- optional `Toc.astro`
+### Business Pages
 
-### Auth Pages
-
-Use:
-
-- centered form card
-- brand mark
-- clear demo notice
-- provider buttons
-- local success state
-- dark-mode-safe input styling
+Business pages have their own layout and theme. See `docs/business-pages.md`.
 
 ## Assets
 
 Current asset groups:
 
 - `public/og.jpg`
-- `public/favicon.png`
+- `public/favicon.png`, `public/favicon.svg`
 - `public/assets/logo.png`
+- `public/assets/boka/*` - product screenshots
+- `public/assets/businesses/<slug>/*` - per-business logos
 - `public/assets/icon/*`
-- `public/assets/folder/*`
-- `public/assets/stack/*`
-- `public/assets/blog/cover.jpg`
-- `public/assets/article-cover.jpg`
-- `public/rico/*`
-
-Replace these when adapting RicoFast to a real product.

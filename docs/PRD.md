@@ -1,38 +1,25 @@
-# RicoFast PRD
+# Boka Marketing Site PRD
 
-> This PRD describes the current implemented RicoFast project.
+> This PRD describes the site as currently implemented.
 
-## Product Summary
+## Summary
 
-RicoFast is a design-led SaaS website template built with Astro, Tailwind CSS v4, MDX, and a reusable component system. It helps indie makers, AI tool teams, developer platform teams, and open-source maintainers launch a polished marketing site quickly.
+This is the marketing site for Boka, booking software for barbers, salons, and beauty professionals. It explains the product, shows pricing, links to live demos, and hosts a branded storefront page for each business.
 
-The project is a static-first front-end template. It includes demo pricing, demo auth pages, demo contact behavior, MDX content, SEO setup, dark mode, and a documented design system.
+The site is fully static. There is no backend, no authentication, and the contact form does not submit anywhere.
 
 ## Positioning
 
 | Field | Current value |
 | --- | --- |
-| Product name | RicoFast |
-| Category | Astro SaaS website template |
-| Tagline | A design-led SaaS template for Astro |
-| Core promise | Ship a polished SaaS site in days, not weeks. |
-| Audience | Indie makers, AI/dev-tool teams, OSS maintainers |
+| Product name | Boka |
+| Category | Booking software for appointment-led service businesses |
+| Audience | Barbers, salons, beauty professionals |
+| Core promise | Get booked, get paid, and grow |
+| Primary CTA | Start a free 1 month trial (routes to `/contact`) |
 | Brand color | `#2d6dc3` |
 | Accent color | `#fad13b` |
-| Contact email | `hello@ricoui.com` |
-| Repository | `https://github.com/ricocc/ricoui-saas-template` |
-
-## Implemented Scope
-
-- Static SaaS marketing site built with Astro 6.4.
-- Tailwind CSS v4 design token system in `src/styles/global.css`.
-- Light and dark modes with persisted user preference.
-- MDX blog and changelog powered by Astro Content Layer.
-- Reusable section, UI, card, layout, and widget components.
-- SEO foundations: meta layout, Open Graph image, sitemap, RSS, robots.txt, canonical site URL support.
-- Demo contact form with local UI behavior.
-- Demo sign-in and sign-up pages.
-- Responsive layouts for mobile, tablet, and desktop.
+| Contact email | `siteConfig.mail` in `src/config/site.js` |
 
 ## Tech Stack
 
@@ -41,65 +28,34 @@ The project is a static-first front-end template. It includes demo pricing, demo
 | Framework | Astro 6.4 |
 | Build tooling | Vite 7.3 |
 | Styling | Tailwind CSS v4, CSS custom properties, `@theme` tokens |
-| Content | MDX, `@astrojs/mdx`, Astro Content Layer |
 | Icons | `@lucide/astro` |
 | Motion | AOS, CSS animation, `motion` dependency |
-| SEO | `@astrojs/sitemap`, `@astrojs/rss`, custom meta components |
+| SEO | `@astrojs/sitemap`, custom meta component |
 | Type safety | TypeScript, `astro check` |
 | Code quality | Biome |
-| Images | Static assets, `sharp` |
 
 ## Routes
 
 | Route | Purpose | Source |
 | --- | --- | --- |
-| `/` | SaaS landing page | `src/pages/index.astro` |
-| `/features` | Feature overview | `src/pages/features.astro` |
-| `/pricing` | Demo pricing page | `src/pages/pricing.astro` |
-| `/blog` | Blog index | `src/pages/blog/index.astro` |
-| `/blog/[slug]` | Blog article pages | `src/pages/blog/[...slug].astro` |
-| `/blog/page/[page]` | Paginated blog archive | `src/pages/blog/page/[page].astro` |
-| `/changelog` | Release notes | `src/pages/changelog.astro` |
-| `/about` | Product story and values | `src/pages/about.astro` |
-| `/contact` | Demo contact page | `src/pages/contact.astro` |
-| `/elements` | Component and design-system reference | `src/pages/elements.astro` |
-| `/sign-in` | Sign-in template page | `src/pages/sign-in.astro` |
-| `/sign-up` | Sign-up template page | `src/pages/sign-up.astro` |
-| `/signin` | Alternate sign-in page currently present in repo | `src/pages/signin.astro` |
-| `/signup` | Alternate sign-up page currently present in repo | `src/pages/signup.astro` |
-| `/rss.xml` | RSS feed | `src/pages/rss.xml.js` |
+| `/` | Landing page | `src/pages/index.astro` |
+| `/features` | Feature detail | `src/pages/features.astro` |
+| `/pricing` | Plans, comparison, FAQ | `src/pages/pricing.astro` |
+| `/about` | Why Boka exists and what it values | `src/pages/about.astro` |
+| `/contact` | Demo contact form and contact channels | `src/pages/contact.astro` |
+| `/businesses/[business]` | Per-business storefront page | `src/pages/businesses/[business]/index.astro` |
+| `/docs/business-pages` | Explains how business pages work | `src/pages/docs/business-pages.astro` |
 | `/404` | Not-found page | `src/pages/404.astro` |
 
 ## Navigation
 
-Navigation is defined in `src/collections/menu.json`.
+Header navigation is defined in `src/collections/menu.json`: Home, Features, Pricing, About, Contact. The header also shows a trial CTA linking to `siteConfig.links.trial`.
 
-Current top-level navigation:
+Footer groups are defined in `src/components/sections/Footer.astro`:
 
-- Home
-- Pages dropdown
-- Elements
-- Contact
-
-Current Pages dropdown:
-
-- Features
-- Pricing
-- About
-- Blog
-- Changelog
-- Sign in
-- Sign up
-- 404
-
-Footer navigation is defined in `src/components/sections/Footer.astro`.
-
-Current footer groups:
-
-- Product: Features, Pricing, Changelog, Sign in, Sign up
-- Resources: Blog, Elements, 404, Docs, GitHub
+- Product: Features, Pricing, Start free trial
+- Demos: Barber booking site, Business dashboard
 - Company: About, Contact
-- Legal: License
 
 ## Page Requirements
 
@@ -107,217 +63,71 @@ Current footer groups:
 
 Source: `src/pages/index.astro`
 
-The home page presents RicoFast as a finished SaaS template. It includes:
-
-- Hero section.
-- Social proof/logo strip.
+- Hero with a phone-framed dashboard preview and demo links.
+- Proof-point strip.
 - Problem cards.
-- Solution section.
-- Feature grid.
-- Product preview.
-- Use cases.
-- Tech stack.
+- Reasons section.
+- Feature grid: online booking, online payments, financial dashboard, personal websites, staff management, automated alerts.
+- Interactive dashboard preview that loads the live dashboard demo in a browser frame.
+- Website section.
+- Client success stories.
 - Pricing preview.
 - FAQ.
-- Latest articles.
-- Final CTA.
+- Final trial CTA.
 
 ### Features
 
 Source: `src/pages/features.astro`
 
-The features page expands the core template capabilities into detailed sections. It should stay aligned with the home page feature language while giving visitors more implementation context.
+A dashboard screenshot followed by six feature modules matching the home page feature grid, then a CTA.
 
 ### Pricing
 
-Sources:
+Sources: `src/pages/pricing.astro`, `src/components/sections/Pricing.astro`
 
-- `src/pages/pricing.astro`
-- `src/components/sections/Pricing.astro`
-
-The pricing page is demo content for template users. It includes Free, Pro, and Enterprise sample tiers, a billing toggle, comparison content, FAQ, and CTA.
-
-### Blog
-
-Sources:
-
-- `src/pages/blog/index.astro`
-- `src/pages/blog/[...slug].astro`
-- `src/pages/blog/page/[page].astro`
-- `src/content/post/`
-
-The blog renders MDX posts from the `post` collection, supports metadata and images, and uses `PostLayout.astro` for article pages.
-
-### Changelog
-
-Sources:
-
-- `src/pages/changelog.astro`
-- `src/content/changelog/`
-
-The changelog renders versioned MDX entries from the `changelog` collection.
+Starter, Growth, and Scale plans with a monthly/yearly toggle, a plan comparison table, a pricing FAQ, and a CTA. Plan data lives in `Pricing.astro`.
 
 ### About
 
 Source: `src/pages/about.astro`
 
-The about page explains the project story, values, and template philosophy.
+Why Boka exists, what it cares about, how it thinks about the product, and a contact prompt.
 
 ### Contact
 
 Source: `src/pages/contact.astro`
 
-The contact page provides a polished static/demo form and supporting contact context.
+A form with name, email, subject, and message, plus contact channels and response expectations. The form validates locally and shows a success state, but has no handler. The page says so, and that must stay true until a handler is connected.
 
-### Elements
+### Business pages
 
-Source: `src/pages/elements.astro`
+Sources: `src/pages/businesses/[business]/index.astro`, `src/components/businesses/`, `src/data/businesses/`, `src/lib/businesses.js`, `src/styles/business.css`
 
-The elements page is the in-project reference for the component language and visual system.
-
-### Auth Pages
-
-Sources:
-
-- `src/pages/sign-in.astro`
-- `src/pages/sign-up.astro`
-- `src/pages/signin.astro`
-- `src/pages/signup.astro`
-
-The auth pages are static template screens. They include local demo states but do not connect to a real authentication provider.
+One statically generated page per JSON config, themed with the business's own colors. Each page shows the business name, tagline, description, logo, prices, a booking CTA linking to an external booking URL, contact details, and opening hours. See `docs/business-pages.md`.
 
 ### 404
 
 Source: `src/pages/404.astro`
 
-The 404 page provides a branded not-found experience and routes visitors back into the site.
-
-## Content Collections
-
-Content schemas are defined in `src/content.config.js`.
-
-### Blog Posts
-
-Location: `src/content/post/`
-
-Required frontmatter:
-
-```yaml
-title: string
-description: string
-publishDate: date
-```
-
-Optional frontmatter:
-
-```yaml
-read: number
-tags: string[]
-img: string
-img_alt: string
-featured: boolean
-```
-
-Current posts:
-
-- `introducing-ricofast`
-- `customize-your-saas-site`
-- `design-system-behind-ricofast`
-- `launching-v1-0`
-
-### Changelog Entries
-
-Location: `src/content/changelog/`
-
-Required frontmatter:
-
-```yaml
-title: string
-publishDate: date
-```
-
-Optional frontmatter:
-
-```yaml
-version: string
-description: string
-```
-
-Current entries:
-
-- `v1.0.0-stable-release.mdx`
-- `v0.3.0-content-system.mdx`
-- `v0.2.0-design-polish.mdx`
-- `v0.1.0-initial-preview.mdx`
-
-## Component System
-
-Current component groups:
-
-```text
-src/components/
-  cards/
-  elements/
-  home/
-  sections/
-  ui/
-  widgets/
-```
-
-Core reusable components:
-
-- `Header.astro`
-- `Footer.astro`
-- `HeroSection.astro`
-- `Pricing.astro`
-- `FAQ.astro`
-- `BlogSection.astro`
-- `Button.astro`
-- `Badge.astro`
-- `AccordionItem.astro`
-- `PricingToggle.astro`
-- `BrowserFrame.astro`
-- `Logo.astro`
-- `BlogCard.astro`
-- `TechStackCard.astro`
-- `PageHeader.astro`
-- `SectionHeader.astro`
-- `Pagination.astro`
-- `Toc.astro`
-- `ToTop.astro`
-- `TrackGa.astro`
-- `OptimizedImage.astro`
+A branded not-found page that routes visitors back into the site. It also serves unknown `/businesses/<slug>` URLs.
 
 ## Design System
 
-Primary sources:
-
-- `src/styles/global.css`
-- `docs/DESIGN.md`
-- `tailwind.config.mjs`
-
-Current design rules:
+Sources: `src/styles/global.css`, `docs/DESIGN.md`, `tailwind.config.mjs`
 
 - Light-first interface with class-based dark mode.
 - Primary blue and accent gold are the key brand colors.
-- `Instrument Serif` is used for display headings.
-- `Inter` is used for body text and UI text.
-- `--max-screen` is `1200px`.
-- `--inner-screen` is `800px`.
-- Motion should be subtle and respect `prefers-reduced-motion`.
-- Reusable page containers use `.site-container` and `.inner-container`.
+- `Instrument Serif` for display headings, `Inter` for body and UI text.
+- `--max-screen` is `1200px`; `--inner-screen` is `800px`.
+- Motion is subtle and respects `prefers-reduced-motion`.
+- Business pages take their colors from their own config, not from the site tokens.
 
 ## SEO And Analytics
 
-Current implementation:
-
-- `src/layouts/Meta.astro`
-- `src/components/widgets/Meta.astro`
-- `src/components/widgets/TrackGa.astro`
-- `src/pages/rss.xml.js`
-- `@astrojs/sitemap`
+- `src/layouts/Meta.astro` - title, description, Open Graph, and Twitter tags.
+- `@astrojs/sitemap` - sitemap generated at build.
 - `public/robots.txt`
-- `public/og.jpg`
+- `src/components/widgets/TrackGa.astro` - optional GA4 and Umami.
 
 Environment variables:
 
@@ -329,59 +139,26 @@ PUBLIC_UMAMI_ID=
 
 `PUBLIC_GA4_ID` and `PUBLIC_UMAMI_ID` are optional.
 
-## Project Structure
-
-```text
-docs/
-  DESIGN.md
-  PLAN.md
-  PRD.md
-  plan/
-public/
-  assets/
-  rico/
-  favicon.png
-  og.jpg
-  robots.txt
-src/
-  assets/js/main.js
-  collections/
-  components/
-  config/site.js
-  content/
-  content.config.js
-  layouts/
-  pages/
-  styles/
-astro.config.mjs
-package.json
-tailwind.config.mjs
-```
-
 ## Build And QA
-
-Supported commands:
 
 ```bash
 pnpm dev
 pnpm build
 pnpm preview
 pnpm check
-pnpm astro
 ```
 
 Release quality is verified by:
 
 - `pnpm build`
 - `pnpm check`
-- Manual route review for all pages listed in this PRD.
-- Manual light/dark mode review.
+- Manual review of every route above, in light and dark mode.
 - Responsive review at mobile, tablet, and desktop widths.
-- Sitemap and RSS output review after setting `PUBLIC_SITE_URL`.
+- Sitemap review after setting `PUBLIC_SITE_URL`.
 
 ## Related Docs
 
 - `docs/DESIGN.md` - design system.
-- `docs/PLAN.md` - concise project overview.
-- `docs/plan/` - page-level implementation notes.
-- `README.md` and `README-zh.md` - user-facing setup docs.
+- `docs/business-pages.md` - business pages.
+- `docs/plan/` - page-level notes.
+- `README.md` - setup.

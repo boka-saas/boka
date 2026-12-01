@@ -7,30 +7,28 @@ Sources:
 
 ## About Page
 
-The about page explains RicoFast as a template project, not a backend SaaS company. It covers:
+The about page covers:
 
-- Why the template exists.
-- Who it is for.
-- Values and product philosophy.
-- Project timeline/community context.
-- Links to GitHub or relevant project resources.
+- Why Boka exists.
+- What Boka cares about.
+- How Boka thinks about the product.
+- A prompt to get in touch.
 
 ## Contact Page
 
-The contact page provides a polished static contact flow. It includes:
+The contact page includes:
 
 - Contact page header.
-- Demo form fields.
-- Subject/topic options.
+- Form fields: name, email, subject, message.
 - Local success state.
-- Contact/support context.
+- Contact channels (email, barber demo) and response expectations.
 
-The form is a template UI. It does not submit to a real backend by default.
+The form has no handler. It validates locally and shows a success state, and the page carries a notice saying the handler is not connected yet. Keep that notice until it is.
 
 ## QA
 
 - Verify form fields are labeled.
 - Verify required fields work.
 - Verify success feedback appears.
-- Verify contact copy clearly reads as demo/template behavior.
+- Verify the form does not read as a working submission.
 - Verify both pages work in light and dark mode.
