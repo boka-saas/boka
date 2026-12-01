@@ -8,17 +8,18 @@ Sources:
 
 ## Purpose
 
-The pricing page demonstrates a realistic SaaS pricing layout that template users can replace with their own plans.
+The pricing page shows Boka's plans and helps visitors compare them.
 
 ## Implemented Content
 
 - Page header.
-- Demo pricing note.
-- Free, Pro, and Enterprise cards.
+- Starter, Growth, and Scale cards.
 - Monthly/yearly pricing toggle.
-- Feature comparison content.
+- Plan comparison table.
 - Pricing FAQ.
 - Bottom CTA.
+
+Plan names, prices, and descriptions are defined in `Pricing.astro`, which is also used on the home page.
 
 ## Behavior
 
@@ -28,5 +29,5 @@ The pricing page demonstrates a realistic SaaS pricing layout that template user
 
 - Verify monthly/yearly state changes update every plan.
 - Verify animation respects reduced-motion settings.
-- Verify plan cards stay readable on mobile.
+- Verify plan cards and the comparison table stay readable on mobile.
 - Verify dark-mode card borders and text contrast.
