@@ -4,28 +4,27 @@ This file gives AI coding assistants the working context and conventions needed 
 
 ## Project
 
-RicoFast is a static-first SaaS website template built with Astro, Tailwind CSS v4, MDX, and a reusable component system.
+This is the marketing site for Boka, booking software for barbers, salons, and beauty professionals. It also hosts a branded storefront page for each business at `/businesses/<slug>`.
 
-It is a front-end template, not a full backend SaaS product. The project includes marketing pages, MDX blog/changelog content, demo pricing, demo auth screens, a demo contact form, SEO setup, dark mode, and a documented design system.
+The site is fully static, with no backend. The contact form is a demo that does not submit anywhere.
 
 Primary docs:
 
-- `docs/PRD.md` - current implemented product scope.
-- `docs/PLAN.md` - concise project overview.
+- `docs/PRD.md` - current implemented scope.
 - `docs/DESIGN.md` - design tokens and UI rules.
+- `docs/business-pages.md` - how the per-business pages work.
 - `docs/plan/` - page-level notes.
-- `README.md` and `README-zh.md` - user-facing setup docs.
+- `README.md` - setup docs.
 
 ## Current Stack
 
 | Layer | Choice |
 | --- | --- |
-| Framework | Astro 5.15 |
+| Framework | Astro 6.4 |
 | Styling | Tailwind CSS v4 with `@theme` tokens |
-| Content | MDX, `@astrojs/mdx`, Astro Content Layer |
 | Icons | `@lucide/astro` |
 | Motion | AOS, CSS animation, `motion` dependency |
-| SEO | `@astrojs/sitemap`, `@astrojs/rss`, custom meta components |
+| SEO | `@astrojs/sitemap`, custom meta component |
 | Type checking | TypeScript, `astro check` |
 | Lint/format | Biome |
 | Images | Static assets, `sharp` |
@@ -50,57 +49,55 @@ pnpm astro
 ```text
 src/
   assets/js/main.js        Header behavior, dark mode, mobile menu, AOS init
-  collections/             JSON data for menu, social links, tech stack
+  collections/             JSON data for the menu
   components/
-    cards/                 BlogCard, TechStackCard
-    elements/              PageHeader, SectionHeader, SeparatorLine
+    businesses/            Business page layout and sections
+    elements/              PageHeader, SectionHeader
     home/                  HeroSection
-    sections/              Header, Footer, Pricing, FAQ, BlogSection
-    ui/                    Button, Badge, Logo, BrowserFrame, PricingToggle, etc.
-    widgets/               Toc, Pagination, ToTop, TrackGa, OptimizedImage, etc.
-  config/site.js           Site identity, metadata, social URLs, email
-  content/
-    post/                  Blog MDX entries
-    changelog/             Changelog MDX entries
-  layouts/                 Layout, PageLayout, PostLayout, Meta
+    sections/              Header, Footer, Pricing, FAQ
+    ui/                    Button, Badge, Logo, BrowserFrame, PhoneFrame, PricingToggle, etc.
+    widgets/               ToTop, TrackGa, etc.
+  config/site.js           Site identity, metadata, demo links, email
+  data/businesses/         One JSON config per business
+  layouts/                 Layout, PageLayout, Meta
+  lib/businesses.js        Business config loader and validation
   pages/                   Astro routes
-  styles/                  Global tokens, article styles, AOS overrides
-  content.config.js        Content Layer schemas
+  styles/                  Global tokens, business theme, article styles, AOS overrides
 public/
-  assets/                  Template images and icons
-  rico/                    Rico/RicoUI support assets
+  assets/                  Images, including per-business logos
   favicon.png
+  favicon.svg
   og.jpg
   robots.txt
 docs/
   PRD.md
-  PLAN.md
   DESIGN.md
+  business-pages.md
   plan/
 ```
 
 ## Routes
 
-Current routes include:
+Current routes:
 
 - `/`
 - `/features`
 - `/pricing`
-- `/blog`
-- `/blog/[slug]`
-- `/blog/page/[page]`
-- `/changelog`
 - `/about`
 - `/contact`
-- `/elements`
-- `/sign-in`
-- `/sign-up`
-- `/signin`
-- `/signup`
-- `/rss.xml`
+- `/businesses/[business]`
+- `/docs/business-pages`
 - `/404`
 
-`/sign-in` and `/sign-up` are the preferred auth-template routes. `/signin` and `/signup` are also present in the repo, so check both before changing auth screens.
+There are no blog, changelog, or auth routes. `src/content.config.js` exports no collections.
+
+## Business Pages
+
+- Each business is one JSON file in `src/data/businesses/<slug>.json`; the `slug` must match the filename.
+- `src/lib/businesses.js` loads and validates the configs at build time.
+- Business pages use `BusinessLayout.astro`, not the marketing `Layout.astro`, and do not load `src/assets/js/main.js`.
+- Per-business colors are injected as CSS variables and consumed by `src/styles/business.css`.
+- Read `docs/business-pages.md` before changing them.
 
 ## Design System
 
@@ -129,26 +126,18 @@ When adding UI:
 - Prefer Lucide icons via `@lucide/astro`.
 - Do not introduce a new dependency for simple UI behavior.
 
-## Astro And Content Rules
+## Astro Rules
 
-- Use Astro Content Layer collections from `src/content.config.js`.
-- Use `getCollection()` for blog/changelog content.
-- Use `entry.id` for content routes.
-- Use `render(entry)` rather than old Astro content APIs.
 - Use `import.meta.env` for environment variables.
 - Public client-exposed env vars must use the `PUBLIC_` prefix.
 - `getStaticPaths()` params should be strings.
-
-Blog posts live in `src/content/post/<slug>/index.mdx`.
-
-Changelog entries live in `src/content/changelog/*.mdx`.
 
 ## Component Conventions
 
 - Page-level sections go in `src/components/sections/`.
 - Small reusable primitives go in `src/components/ui/`.
 - Structural text/layout helpers go in `src/components/elements/`.
-- Repeated cards go in `src/components/cards/`.
+- Business page components go in `src/components/businesses/`.
 - Page utilities go in `src/components/widgets/`.
 - Site identity should come from `src/config/site.js` when practical.
 - Navigation comes from `src/collections/menu.json`.
@@ -185,9 +174,7 @@ Relevant files:
 
 - `src/config/site.js`
 - `src/layouts/Meta.astro`
-- `src/components/widgets/Meta.astro`
 - `src/components/widgets/TrackGa.astro`
-- `src/pages/rss.xml.js`
 - `public/og.jpg`
 - `public/robots.txt`
 
@@ -219,18 +206,17 @@ For code changes, run the narrowest useful verification:
 
 For docs-only changes, a text scan is usually enough.
 
-Useful scans:
+Useful scan:
 
 ```bash
-rg -n "TODO|FIXME|\\[ \\]" docs README.md README-zh.md CLAUDE.md
-rg -n "template positioning|backend feature|real auth" docs README.md README-zh.md CLAUDE.md
+rg -n "TODO|FIXME|\\[ \\]" docs README.md CLAUDE.md
 ```
 
 ## Do Not
 
-- Do not reintroduce previous-template positioning.
+- Do not reintroduce the old template's branding or positioning.
 - Do not recreate removed planning docs unless explicitly asked.
 - Do not add new public claims that are not reflected in the current code.
-- Do not make the static auth/contact pages sound like real backend features.
+- Do not make the static contact page sound like a real backend feature.
 - Do not add real secrets or private credentials.
-- Do not replace the established Astro + Tailwind + MDX stack without an explicit request.
+- Do not replace the established Astro + Tailwind stack without an explicit request.

@@ -7,6 +7,8 @@ Sources:
 - `src/components/sections/Footer.astro`
 - `src/config/site.js`
 
+These apply to the marketing pages. Business pages have their own header and footer; see `docs/business-pages.md`.
+
 ## Header
 
 The header reads navigation items from `src/collections/menu.json`.
@@ -14,17 +16,12 @@ The header reads navigation items from `src/collections/menu.json`.
 Current structure:
 
 - Home
-- Pages dropdown
-  - Features
-  - Pricing
-  - About
-  - Blog
-  - Changelog
-  - Sign in
-  - Sign up
-  - 404
-- Elements
+- Features
+- Pricing
+- About
 - Contact
+
+The header also shows a trial CTA linking to `siteConfig.links.trial`. `Header.astro` supports dropdown items via a `children` array, though the current menu has none.
 
 Header behavior is supported by `src/assets/js/main.js`:
 
@@ -39,24 +36,20 @@ Footer links are defined inside `src/components/sections/Footer.astro`.
 
 Current groups:
 
-- Product
-- Resources
-- Company
-- Legal
+- Product: Features, Pricing, Start free trial
+- Demos: Barber booking site, Business dashboard
+- Company: About, Contact
 
 Footer also includes:
 
 - Logo.
-- Short product description.
-- Version badge.
-- Built with Astro & Tailwind label.
-- Social links from `src/config/site.js`.
+- Copyright line.
+- Social links from `socialLinks` in `src/config/site.js` (currently empty).
 - Back-to-top widget.
 
 ## QA
 
-- Verify dropdown behavior on desktop.
 - Verify mobile menu open/close.
 - Verify active nav item styles.
-- Verify footer external links open correctly.
-- Verify social icons render in light and dark modes.
+- Verify the demo links open correctly.
+- Verify the footer looks right with no social links.
